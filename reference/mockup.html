@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madlen Kutyakozmetika — Gyulafirátót</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          cream: '#FFF7F0',
+          blush: '#E8A0AE',
+          'blush-deep': '#D1798C',
+          'blush-light': '#F6DDE2',
+          gold: '#E3A857',
+          'gold-deep': '#C98A3A',
+          sage: '#9CB899',
+          ink: '#4A3436',
+        },
+        fontFamily: {
+          display: ['"Baloo 2"', 'cursive'],
+          body: ['Quicksand', 'sans-serif'],
+          hand: ['Caveat', 'cursive'],
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Quicksand', sans-serif; color: #4A3436; background: #FFF7F0; }
+  h1, h2, h3, .font-display { font-family: 'Baloo 2', cursive; }
+  .font-hand { font-family: 'Caveat', cursive; }
+
+  /* Wave dividers */
+  .wave-bottom { position: absolute; left: 0; right: 0; bottom: -1px; line-height: 0; }
+  .wave-top { position: absolute; left: 0; right: 0; top: -1px; line-height: 0; transform: rotate(180deg); }
+
+  /* Paw print decoration */
+  .paw { position: absolute; opacity: 0.08; pointer-events: none; }
+
+  /* Reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* Service card hover */
+  .service-card { transition: transform 0.35s ease, box-shadow 0.35s ease; }
+  .service-card:hover { transform: translateY(-6px) rotate(-1deg); box-shadow: 0 20px 40px -12px rgba(74,52,54,0.18); }
+  .service-card:nth-child(even):hover { transform: translateY(-6px) rotate(1deg); }
+
+  /* Mobile menu */
+  #mobile-menu { transition: max-height 0.4s ease; overflow: hidden; }
+
+  /* Focus visibility for accessibility */
+  a:focus-visible, button:focus-visible { outline: 3px solid #C98A3A; outline-offset: 3px; border-radius: 4px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { transition: none; opacity: 1; transform: none; }
+    .service-card { transition: none; }
+  }
+</style>
+</head>
+<body class="antialiased">
+
+  <!-- NAV -->
+  <header class="fixed top-0 inset-x-0 z-50">
+    <nav class="max-w-6xl mx-auto mt-4 mx-4 bg-white/90 backdrop-blur rounded-full shadow-md px-5 py-3 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2">
+        <span class="w-9 h-9 rounded-full bg-blush flex items-center justify-center text-white font-display text-lg">🐾</span>
+        <span class="font-display text-lg text-ink hidden sm:block">Madlen <span class="text-blush-deep">Kutyakozmetika</span></span>
+      </a>
+      <div class="hidden md:flex items-center gap-7 font-semibold text-sm text-ink/80">
+        <a href="#rolam" class="hover:text-blush-deep transition-colors">Rólam</a>
+        <a href="#szolgaltatasok" class="hover:text-blush-deep transition-colors">Szolgáltatások</a>
+        <a href="#galeria" class="hover:text-blush-deep transition-colors">Galéria</a>
+        <a href="#kapcsolat" class="hover:text-blush-deep transition-colors">Kapcsolat</a>
+      </div>
+      <a href="tel:+36706049217" class="bg-gold hover:bg-gold-deep text-white font-display text-sm px-4 py-2 rounded-full shadow transition-colors whitespace-nowrap">
+        📞 Hívás
+      </a>
+      <button id="menu-toggle" class="md:hidden ml-3 text-ink" aria-label="Menü megnyitása">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </nav>
+    <div id="mobile-menu" class="max-h-0 md:hidden mx-4">
+      <div class="bg-white rounded-3xl shadow-md mt-2 px-6 py-4 flex flex-col gap-3 font-semibold text-ink/80">
+        <a href="#rolam">Rólam</a>
+        <a href="#szolgaltatasok">Szolgáltatások</a>
+        <a href="#galeria">Galéria</a>
+        <a href="#kapcsolat">Kapcsolat</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="top" class="relative pt-40 pb-32 px-6 overflow-hidden bg-gradient-to-b from-blush-light via-cream to-cream">
+    <svg class="paw" style="top:8%; left:6%; width:70px;" viewBox="0 0 100 100"><path fill="#4A3436" d="M50 55c14 0 26 12 26 24s-10 16-26 16-26-4-26-16 12-24 26-24z"/><circle fill="#4A3436" cx="28" cy="30" r="9"/><circle fill="#4A3436" cx="50" cy="18" r="9"/><circle fill="#4A3436" cx="72" cy="30" r="9"/><circle fill="#4A3436" cx="80" cy="52" r="9"/></svg>
+    <svg class="paw" style="bottom:12%; right:8%; width:50px; transform:rotate(20deg);" viewBox="0 0 100 100"><path fill="#4A3436" d="M50 55c14 0 26 12 26 24s-10 16-26 16-26-4-26-16 12-24 26-24z"/><circle fill="#4A3436" cx="28" cy="30" r="9"/><circle fill="#4A3436" cx="50" cy="18" r="9"/><circle fill="#4A3436" cx="72" cy="30" r="9"/><circle fill="#4A3436" cx="80" cy="52" r="9"/></svg>
+
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center relative z-10">
+      <div class="reveal">
+        <p class="inline-block bg-white/80 text-blush-deep font-bold text-sm px-4 py-1.5 rounded-full mb-5 shadow-sm">🐶 Kutyakozmetika Gyulafirátóton</p>
+        <h1 class="font-display text-5xl sm:text-6xl leading-[1.05] text-ink mb-6">
+          Csillogó szőr,<br> boldog <span class="text-blush-deep">kutyus.</span>
+        </h1>
+        <p class="text-lg text-ink/80 max-w-md mb-8 leading-relaxed">
+          Buda-Kemény Nikolett vagyok, végzett kutyakozmetikus. Gyulafirátóton, a saját szalonomban várom kedvencét sok szeretettel, türelemmel és odafigyeléssel.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="tel:+36706049217" class="bg-blush-deep hover:bg-blush text-white font-display px-7 py-3.5 rounded-full shadow-lg shadow-blush/30 transition-colors">
+            Időpontfoglalás
+          </a>
+          <a href="https://instagram.com/madlenkutyakozmetika" target="_blank" rel="noopener" class="bg-white hover:bg-blush-light text-ink font-display px-7 py-3.5 rounded-full shadow transition-colors">
+            📷 Instagram
+          </a>
+        </div>
+      </div>
+
+      <div class="reveal relative">
+        <div class="aspect-square rounded-[3rem] bg-gradient-to-br from-blush to-gold shadow-2xl flex items-center justify-center relative overflow-hidden">
+          <div class="absolute inset-6 rounded-[2.5rem] border-4 border-white/40"></div>
+          <span class="text-9xl">🐕</span>
+        </div>
+        <div class="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl px-5 py-4 flex items-center gap-3">
+          <span class="text-2xl">⭐</span>
+          <div>
+            <p class="font-display text-ink leading-none">3 vélemény</p>
+            <p class="text-xs text-ink/60">elégedett gazditól</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wave-bottom">
+      <svg viewBox="0 0 1440 100" xmlns="http://www.w3.org/2000/svg" class="w-full h-16 sm:h-24"><path fill="#FFF7F0" d="M0,64 C240,110 480,10 720,40 C960,70 1200,100 1440,50 L1440,100 L0,100 Z"/></svg>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="rolam" class="relative py-24 px-6 bg-cream">
+    <div class="max-w-4xl mx-auto text-center reveal">
+      <svg class="mx-auto mb-6" width="60" height="40" viewBox="0 0 60 40" fill="none"><path d="M10 30c0-8 6-14 14-14M14 12c0-5 4-8 8-4M46 30c0-8-6-14-14-14M46 12c0-5-4-8-8-4" stroke="#9CB899" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <p class="font-hand text-3xl text-blush-deep mb-4">"Minden négylábú kedvencet szeretettel várok"</p>
+      <h2 class="font-display text-3xl text-ink mb-6">Rólam</h2>
+      <p class="text-lg text-ink/75 leading-relaxed max-w-2xl mx-auto">
+        Buda-Kemény Nikolett vagyok, végzett kutyakozmetikus. Gyulafirátóton megnyitottam a saját kutyakozmetikámat, ahová szeretettel várok minden négylábú kedvencet — rengeteg türelemmel és odafigyeléssel, mintha a saját kutyám lenne.
+      </p>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="szolgaltatasok" class="relative py-24 px-6 bg-blush-light/40">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14 reveal">
+        <h2 class="font-display text-4xl text-ink mb-3">Szolgáltatások</h2>
+        <p class="text-ink/60 max-w-lg mx-auto">Az alábbi lista kiindulópont — Nikolett pontosítja majd a végleges kínálatot és árakat.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="service-card reveal bg-white rounded-3xl p-7 shadow-sm">
+          <div class="w-14 h-14 rounded-2xl bg-blush-light flex items-center justify-center text-2xl mb-4">🛁</div>
+          <h3 class="font-display text-xl text-ink mb-2">Fürdetés &amp; szárítás</h3>
+          <p class="text-sm text-ink/65">Kímélő sampon, gondos szárítás minden szőrtípushoz.</p>
+        </div>
+        <div class="service-card reveal bg-white rounded-3xl p-7 shadow-sm">
+          <div class="w-14 h-14 rounded-2xl bg-gold/20 flex items-center justify-center text-2xl mb-4">✂️</div>
+          <h3 class="font-display text-xl text-ink mb-2">Szőrvágás, nyírás</h3>
+          <p class="text-sm text-ink/65">Fajtára szabott vagy egyedi kívánság szerinti formázás.</p>
+        </div>
+        <div class="service-card reveal bg-white rounded-3xl p-7 shadow-sm">
+          <div class="w-14 h-14 rounded-2xl bg-sage/20 flex items-center justify-center text-2xl mb-4">🪮</div>
+          <h3 class="font-display text-xl text-ink mb-2">Kefélés, szőrápolás</h3>
+          <p class="text-sm text-ink/65">Csomómentesítés és a szőrzet fényessé tétele.</p>
+        </div>
+        <div class="service-card reveal bg-white rounded-3xl p-7 shadow-sm">
+          <div class="w-14 h-14 rounded-2xl bg-blush-light flex items-center justify-center text-2xl mb-4">💅</div>
+          <h3 class="font-display text-xl text-ink mb-2">Körömvágás</h3>
+          <p class="text-sm text-ink/65">Óvatos, stresszmentes körömápolás.</p>
+        </div>
+        <div class="service-card reveal bg-white rounded-3xl p-7 shadow-sm">
+          <div class="w-14 h-14 rounded-2xl bg-gold/20 flex items-center justify-center text-2xl mb-4">👂</div>
+          <h3 class="font-display text-xl text-ink mb-2">Fül- &amp; szemtisztítás</h3>
+          <p class="text-sm text-ink/65">Higiéniai ápolás gyengéd odafigyeléssel.</p>
+        </div>
+        <div class="service-card reveal bg-white rounded-3xl p-7 shadow-sm">
+          <div class="w-14 h-14 rounded-2xl bg-sage/20 flex items-center justify-center text-2xl mb-4">💝</div>
+          <h3 class="font-display text-xl text-ink mb-2">Teljes szépségcsomag</h3>
+          <p class="text-sm text-ink/65">A fenti szolgáltatások egyben, kedvezményesen.</p>
+        </div>
+      </div>
+    </div>
+    <div class="wave-bottom">
+      <svg viewBox="0 0 1440 100" xmlns="http://www.w3.org/2000/svg" class="w-full h-16 sm:h-20"><path fill="#FFF7F0" d="M0,50 C360,0 1080,100 1440,40 L1440,100 L0,100 Z"/></svg>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="galeria" class="py-24 px-6 bg-cream">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14 reveal">
+        <h2 class="font-display text-4xl text-ink mb-3">Galéria</h2>
+        <p class="text-ink/60">Ide kerülnek majd Nikolett valódi munkái és a szalon fotói — most helykitöltők.</p>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="aspect-square rounded-3xl bg-blush-light flex items-center justify-center text-4xl reveal">🐾</div>
+        <div class="aspect-square rounded-3xl bg-gold/20 flex items-center justify-center text-4xl reveal">📸</div>
+        <div class="aspect-square rounded-3xl bg-sage/20 flex items-center justify-center text-4xl reveal">🐕</div>
+        <div class="aspect-square rounded-3xl bg-blush-light flex items-center justify-center text-4xl reveal">✨</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="py-20 px-6 bg-blush-deep relative overflow-hidden">
+    <div class="max-w-4xl mx-auto text-center reveal">
+      <h2 class="font-display text-3xl text-white mb-10">Vélemények</h2>
+      <div class="grid sm:grid-cols-3 gap-6">
+        <div class="bg-white/10 border border-white/20 rounded-2xl p-6 text-white/90">
+          <p class="text-2xl mb-2">⭐⭐⭐⭐⭐</p>
+          <p class="text-sm italic">Ide kerül majd egy valódi vásárlói vélemény.</p>
+        </div>
+        <div class="bg-white/10 border border-white/20 rounded-2xl p-6 text-white/90">
+          <p class="text-2xl mb-2">⭐⭐⭐⭐⭐</p>
+          <p class="text-sm italic">Ide kerül majd egy valódi vásárlói vélemény.</p>
+        </div>
+        <div class="bg-white/10 border border-white/20 rounded-2xl p-6 text-white/90">
+          <p class="text-2xl mb-2">⭐⭐⭐⭐⭐</p>
+          <p class="text-sm italic">Ide kerül majd egy valódi vásárlói vélemény.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="kapcsolat" class="py-24 px-6 bg-cream">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10">
+      <div class="reveal">
+        <h2 class="font-display text-4xl text-ink mb-6">Foglaljon időpontot</h2>
+        <div class="space-y-4 text-ink/80">
+          <p class="flex items-center gap-3"><span class="w-10 h-10 rounded-full bg-blush-light flex items-center justify-center">📍</span> Hajmáskéri utca 21., Gyulafirátót, 8412</p>
+          <p class="flex items-center gap-3"><span class="w-10 h-10 rounded-full bg-blush-light flex items-center justify-center">📞</span> <a href="tel:+36706049217" class="hover:text-blush-deep font-semibold">+36 70 604 9217</a></p>
+          <p class="flex items-center gap-3"><span class="w-10 h-10 rounded-full bg-blush-light flex items-center justify-center">✉️</span> <a href="mailto:nikolett.kemeny379@gmail.com" class="hover:text-blush-deep font-semibold">nikolett.kemeny379@gmail.com</a></p>
+          <p class="flex items-center gap-3"><span class="w-10 h-10 rounded-full bg-blush-light flex items-center justify-center">📷</span> <a href="https://instagram.com/madlenkutyakozmetika" target="_blank" rel="noopener" class="hover:text-blush-deep font-semibold">@madlenkutyakozmetika</a></p>
+          <p class="flex items-center gap-3"><span class="w-10 h-10 rounded-full bg-blush-light flex items-center justify-center">💬</span> <a href="https://wa.me/36706049217" target="_blank" rel="noopener" class="hover:text-blush-deep font-semibold">WhatsApp üzenet</a></p>
+        </div>
+        <a href="tel:+36706049217" class="inline-block mt-8 bg-gold hover:bg-gold-deep text-white font-display px-8 py-3.5 rounded-full shadow-lg transition-colors">
+          Hívás most
+        </a>
+      </div>
+      <div class="reveal rounded-3xl overflow-hidden shadow-lg h-72 md:h-auto">
+        <iframe
+          class="w-full h-full min-h-[280px]"
+          src="https://www.google.com/maps?q=Hajm%C3%A1sk%C3%A9ri%20utca%2021%2C%20Gyulafir%C3%A1t%C3%B3t%2C%208412&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Madlen Kutyakozmetika térkép">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-ink text-cream/70 py-10 px-6 text-center text-sm">
+    <p class="font-display text-lg text-white mb-2">🐾 Madlen Kutyakozmetika</p>
+    <p>Gyulafirátót · +36 70 604 9217 · nikolett.kemeny379@gmail.com</p>
+  </footer>
+
+<script>
+  // Mobile menu toggle
+  const btn = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  btn.addEventListener('click', () => {
+    menu.style.maxHeight = menu.style.maxHeight === '260px' ? '0px' : '260px';
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
